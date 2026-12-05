@@ -1,34 +1,38 @@
-# CFMNet
+# SFCM-Net
 
-This repository contains the CFMNet object detector implemented as an RT-DETR model in the modified Ultralytics codebase.
+**Spatial-Frequency Contextual Multi-Scale Network for High-Aspect-Ratio Industrial Defect Detection**
 
-The model configuration is [CFMNet.yaml](ultralytics/cfg/models/rt-detr/CFMNet.yaml). Its implementation uses a context-guided backbone, FDPP multi-scale feature processing, MCSF cross-scale fusion, and the wavelet and spectral downsampling module defined in `ultralytics/nn/Addmodules/Down.py`.
+SFCM-Net is an RT-DETR-based detector for industrial defects with high aspect ratios, weak local responses, and complex textured backgrounds. This repository contains the model configuration and a modified Ultralytics 8.3.59 implementation.
+
+## Model
+
+The model configuration is `ultralytics/cfg/models/rt-detr/SFCM-Net.yaml`. The implementation combines context-guided feature extraction, multi-scale feature processing, cross-scale fusion, and wavelet and frequency-aware downsampling.
 
 ## Repository contents
 
-- `ultralytics/cfg/models/rt-detr/CFMNet.yaml`: model architecture.
-- `ultralytics/nn/Addmodules/`: model components and other modules in this Ultralytics fork.
-- `train.py`, `val.py`, `predict.py`: command-line training, evaluation, and inference entry points.
-- `data.yaml`: example six-class dataset configuration. Dataset images and labels are not included.
+- `ultralytics/cfg/models/rt-detr/SFCM-Net.yaml`: SFCM-Net architecture.
+- `ultralytics/nn/Addmodules/`: custom network modules.
+- `train.py`, `val.py`, and `predict.py`: training, evaluation, and inference entry points.
+- `data.yaml`: example configuration for a six-class fabric-defect dataset.
 
-This project is based on Ultralytics 8.3.59. See [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE) for attribution and license information.
+Dataset files and trained weights are not included.
 
-## Requirements and installation
+## Installation
 
-Use Python 3.10 or 3.11 and install a PyTorch build that matches your CUDA version. From the repository root:
+Use Python 3.10 or 3.11. Install a PyTorch version compatible with your CUDA setup, then install this repository in editable mode:
 
-```bash
+~~~bash
 python -m venv .venv
-# Activate the environment, then:
+# Activate the environment, then run:
 python -m pip install --upgrade pip
 python -m pip install -e .
-```
+~~~
 
-## Prepare a dataset
+## Dataset format
 
-Use the Ultralytics detection format, with one label text file per image. Update `data.yaml` with your dataset root, class count, and class names. The included example expects:
+Update `data.yaml` with your dataset path, number of classes, and class names. The example expects the Ultralytics detection layout:
 
-```text
+~~~text
 dataset/
 ├── images/
 │   ├── train/
@@ -38,33 +42,30 @@ dataset/
     ├── train/
     ├── val/
     └── test/
-```
+~~~
 
-The dataset itself is not included in this repository.
+## Training
 
-## Train
+~~~bash
+python train.py --data data.yaml --epochs 300 --imgsz 640 --batch 8 --device 0
+~~~
 
-```bash
-python train.py --data path/to/data.yaml --epochs 300 --imgsz 640 --batch 8 --device 0
-```
+The default output directory is `runs/detect/SFCM-Net/`. The best checkpoint is normally saved to `runs/detect/SFCM-Net/weights/best.pt`.
 
-Training outputs are written under `runs/detect/CFMNet/`; the best checkpoint is normally saved to `runs/detect/CFMNet/weights/best.pt`.
+## Evaluation
 
-## Evaluate
+~~~bash
+python val.py --model runs/detect/SFCM-Net/weights/best.pt --data data.yaml --split test --imgsz 640 --device 0
+~~~
 
-```bash
-python val.py --model runs/detect/CFMNet/weights/best.pt --data path/to/data.yaml --split test --imgsz 640 --device 0
-```
+## Inference
 
-## Predict
-
-```bash
-python predict.py --model runs/detect/CFMNet/weights/best.pt --source path/to/image-or-video --conf 0.5
-```
+~~~bash
+python predict.py --model runs/detect/SFCM-Net/weights/best.pt --source path/to/image-or-video --conf 0.5
+~~~
 
 ## License
 
-This repository includes and modifies Ultralytics source code. It is distributed under the GNU Affero General Public License v3.0 (AGPL-3.0); see [LICENSE](LICENSE). Review the license requirements before redistributing modified versions or offering the software as a network service.
+This repository includes modified Ultralytics source code and is distributed under the GNU Affero General Public License v3.0 (AGPL-3.0). See `LICENSE` and `NOTICE.md` for details.
 
-When using CFMNet in research, please cite the associated paper and the upstream Ultralytics work.
-
+When using SFCM-Net in research, please cite the associated paper and the upstream Ultralytics project.
