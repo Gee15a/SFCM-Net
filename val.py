@@ -1,5 +1,3 @@
-"""Evaluate a trained CFMNet checkpoint."""
-
 import argparse
 from pathlib import Path
 
@@ -10,10 +8,10 @@ ROOT = Path(__file__).resolve().parent
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Evaluate a CFMNet checkpoint.")
+    parser = argparse.ArgumentParser(description="Evaluate a SFCM-Net checkpoint.")
     parser.add_argument(
         "--model",
-        default=str(ROOT / "runs" / "detect" / "CFMNet" / "weights" / "best.pt"),
+        default=str(ROOT / "runs" / "detect" / "SFCM-Net" / "weights" / "best.pt"),
         help="Path to a trained model checkpoint.",
     )
     parser.add_argument("--data", default=str(ROOT / "data.yaml"), help="Path to the dataset YAML file.")
@@ -22,7 +20,7 @@ def parse_args():
     parser.add_argument("--batch", type=int, default=1)
     parser.add_argument("--device", default="0", help="CUDA device, such as 0, or 'cpu'.")
     parser.add_argument("--project", default=str(ROOT / "runs" / "val"))
-    parser.add_argument("--name", default="CFMNet")
+    parser.add_argument("--name", default="SFCM-Net")
     return parser.parse_args()
 
 
