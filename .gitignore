@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and local editor state
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Training data, runs, and generated predictions
+/datasets/
+/runs/
+/predict/
+/output/
+wandb/
+mlruns/
+
+# Model weights and exported artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+*.safetensors
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Local-only dataset utilities with machine-specific paths
+/更改标签中的标定数字.py
+/划分数据集.py
+/可视化标注框.py
+/删除指定前缀图片.py
+/搜寻指定数字.py
+/增强数据.py
+/aa.py
+/dd.py
+/find_labels.py
+/heatmap.py
+/image_process.py
+/img_preprocessing.py
+/print.py
+/trick_15.py
+/wh_out.py
+/YOLO_TO_COCO.py
+/classes.txt
+/Arial.ttf
+
+# Replace upstream-only citation metadata before publishing this fork
+/CITATION.cff
+
