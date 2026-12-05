@@ -7,7 +7,7 @@ from ultralytics import RTDETR
 
 
 ROOT = Path(__file__).resolve().parent
-MODEL_CONFIG = ROOT / "ultralytics" / "cfg" / "models" / "rt-detr" / "CFMNet.yaml"
+MODEL_CONFIG = ROOT / "ultralytics" / "cfg" / "models" / "rt-detr" / "SFCM-Net.yaml"
 
 
 def parse_args():
